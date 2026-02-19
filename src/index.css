@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 12%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 30% 16%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 30% 16%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 30 100% 50%;
+    --primary-foreground: 220 30% 12%;
+
+    --secondary: 220 25% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 20% 25%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 30 100% 50%;
+    --accent-foreground: 220 30% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 22%;
+    --input: 220 20% 22%;
+    --ring: 30 100% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 30% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 30 100% 50%;
+    --sidebar-primary-foreground: 220 30% 12%;
+    --sidebar-accent: 220 25% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 20% 22%;
+    --sidebar-ring: 30 100% 50%;
+
+    /* Custom tokens */
+    --navy: 220 30% 12%;
+    --navy-light: 220 25% 18%;
+    --navy-lighter: 220 20% 25%;
+    --orange: 30 100% 50%;
+    --orange-hover: 30 100% 45%;
+    --hero-overlay: 220 40% 8%;
+    --section-alt: 220 28% 14%;
+    --text-muted-light: 215 20% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .page-header {
+    @apply relative py-20 text-center;
+    background: linear-gradient(135deg, hsl(var(--navy)) 0%, hsl(220 35% 18%) 100%);
+  }
+
+  .page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff08" d="M0,160L48,144C96,128,192,96,288,106.7C384,117,480,171,576,181.3C672,192,768,160,864,154.7C960,149,1056,171,1152,176C1248,181,1344,171,1392,165.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom center;
+    background-size: cover;
+    opacity: 0.3;
+  }
+
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-primary mb-4;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
